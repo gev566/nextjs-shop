@@ -91,7 +91,7 @@ export function Catalog() {
               setSearch("");
               router.replace(pathname, { scroll: false });
             }}
-            className="text-indigo-700 hover:underline"
+            className="text-indigo-700 underline hover:no-underline"
           >
             Сбросить фильтры
           </button>

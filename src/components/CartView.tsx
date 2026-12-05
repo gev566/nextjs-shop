@@ -71,7 +71,7 @@ export function CartView() {
             <button
               onClick={() => remove(product.id)}
               aria-label={`Удалить: ${product.name}`}
-              className="text-sm text-zinc-400 hover:text-rose-600"
+              className="text-sm text-zinc-500 hover:text-rose-600"
             >
               Удалить
             </button>

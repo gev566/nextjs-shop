@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: Props) {
             <span className="text-3xl font-semibold">{formatPrice(product.price)}</span>
             {product.oldPrice && (
               <>
-                <span className="text-lg text-zinc-400 line-through">{formatPrice(product.oldPrice)}</span>
+                <span className="text-lg text-zinc-500 line-through">{formatPrice(product.oldPrice)}</span>
                 <span className="rounded-md bg-rose-600 px-2 py-0.5 text-sm font-semibold text-white">−{discount}%</span>
               </>
             )}

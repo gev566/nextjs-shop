@@ -23,7 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="mt-2 flex items-baseline gap-2">
         <span className="text-lg font-semibold">{formatPrice(product.price)}</span>
         {product.oldPrice && (
-          <span className="text-sm text-zinc-400 line-through">{formatPrice(product.oldPrice)}</span>
+          <span className="text-sm text-zinc-500 line-through">{formatPrice(product.oldPrice)}</span>
         )}
       </div>
       <div className="mt-auto pt-3">

@@ -80,7 +80,7 @@ export function CheckoutForm() {
     return (
       <p className="text-zinc-600">
         В корзине нет товаров.{" "}
-        <Link href="/" className="text-indigo-700 hover:underline">
+        <Link href="/" className="text-indigo-700 underline hover:no-underline">
           Перейти в каталог
         </Link>
       </p>
