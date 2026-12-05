@@ -1,52 +1,52 @@
-# NextShop — интернет-магазин на Next.js
+# NextShop — online store on Next.js
 
-Учебный проект: витрина магазина техники с каталогом, фильтрами, страницами товаров, корзиной и оформлением заказа.
+[Русская версия](README.ru.md) · **Live demo:** https://gev566.github.io/nextjs-shop/
 
-**Демо:** https://gev566.github.io/nextjs-shop/
+A storefront for an electronics shop: catalog with filters, product pages, cart and checkout.
 
-![Каталог](docs/catalog.png)
+![Catalog](docs/catalog.png)
 
-## Стек
+## Stack
 
-- **Next.js 15** (App Router) и **React 19**
+- **Next.js 15** (App Router) and **React 19**
 - **TypeScript** (strict)
 - **Tailwind CSS 4**
-- **Zustand** — корзина с сохранением в `localStorage`
-- **Vitest** + **Testing Library** — 40 тестов
-- **GitHub Actions** — линтер, проверка типов, тесты, сборка и деплой на GitHub Pages
+- **Zustand** — cart persisted to `localStorage`
+- **Vitest** + **Testing Library** — 40 tests
+- **GitHub Actions** — lint, type check, tests, build and deploy to GitHub Pages
 
-## Что умеет
+## Features
 
-- Каталог: категории, поиск, сортировка, «только в наличии». Фильтры хранятся в URL, поэтому ссылкой с фильтрами можно поделиться.
-- Страницы товаров собираются заранее (`generateStaticParams`), у каждой свои `title` и `description` (`generateMetadata`).
-- Корзина: количество в пределах остатка, пересчёт суммы, бесплатная доставка от 50 000 ₽, данные сохраняются после перезагрузки.
-- Оформление заказа: валидация полей, фокус на первом поле с ошибкой, `aria-invalid` для экранных дикторов. Заказ никуда не отправляется — это демо.
-- Адаптивная вёрстка, страница 404.
+- Catalog: categories, search, sorting, "in stock only". Filters live in the URL, so a filtered list can be shared.
+- Product pages are pre-rendered with `generateStaticParams`, each with its own `title` and `description` (`generateMetadata`).
+- Cart: quantity limited by stock, totals recalculated, free shipping above a threshold, survives page reloads.
+- Checkout: field validation, focus moves to the first invalid field, `aria-invalid` for screen readers. The order is not sent anywhere — it is a demo.
+- Responsive layout, 404 page, checked with axe for WCAG AA issues (contrast, headings, links).
 
-![Страница товара](docs/product.png)
+![Product page](docs/product.png)
 
-## Как устроено
+## How it works
 
 ```
 src/
-  app/            страницы (App Router): каталог, товар, корзина, оформление, 404
+  app/            pages (App Router): catalog, product, cart, checkout, 404
   components/     Catalog, ProductCard, CartView, CheckoutForm, Header …
-  lib/            логика без UI: фильтры каталога, корзина, валидация, форматирование
-  data/           учебный каталог товаров (названия выдуманы)
+  lib/            UI-free logic: catalog filters, cart, validation, formatting
+  data/           demo product catalog (names are made up)
 ```
 
-Логика вынесена в `src/lib` и покрыта unit-тестами отдельно от компонентов.
-Сайт собирается в статику (`output: "export"`), поэтому серверных функций нет: фильтры каталога работают на клиенте через `useSearchParams`, а корзина рендерится после гидратации, чтобы HTML с сервера совпадал с клиентом.
+Business logic lives in `src/lib` and is unit-tested separately from components.
+The site is built as static files (`output: "export"`), so there are no server functions: catalog filters run on the client via `useSearchParams`, and the cart renders after hydration so server HTML matches the client.
 
-## Запуск
+## Getting started
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # тесты
-npm run build      # статическая сборка в out/
+npm test           # tests
+npm run build      # static build to out/
 ```
 
-## Автор
+## Author
 
-Геворг Баблоян — [gev566.github.io](https://gev566.github.io/) · Telegram [@Gevorg_Babloyan](https://t.me/Gevorg_Babloyan)
+Gevorg Babloyan — [gev566.github.io](https://gev566.github.io/) · Telegram [@Gevorg_Babloyan](https://t.me/Gevorg_Babloyan)
